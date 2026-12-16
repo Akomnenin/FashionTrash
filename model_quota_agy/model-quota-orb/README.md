@@ -1,45 +1,41 @@
 # Model Quota Orb
 
-A lightweight, always-on-top desktop floating orb widget packaged as an Antigravity plugin. Park it at the bottom-left corner of your screen (or anywhere you like) to monitor your remaining 5-hour and weekly model quotas at a glance without switching tabs.
+<p align="center">
+  <a href="../README.md">English</a> ·
+  <a href="../README.zh-CN.md">简体中文</a> ·
+  <a href="../README.ja.md">日本語</a> ·
+  <a href="../README.ko.md">한국어</a>
+</p>
+
+An always-on-top desktop floating dual-ring orb widget packaged as an **Antigravity** plugin. Park it in any screen corner (such as the bottom-left of Antigravity) to glance at your remaining **5-hour** and **weekly** model quotas without switching tabs.
 
 ## Features
 
-- **Dual-Ring Graphical Orb (4× supersampled anti-aliased)**:
-  - **Outer ring**: 5-hour remaining quota (green `≥50%`, amber `20–49%`, red `<20%`).
-  - **Inner ring**: Weekly remaining quota.
-  - **Draggable**: Drag anywhere with the left mouse button; position and preferences persist locally.
-- **Hover Tooltip**: Hover over the orb to see exact 1-decimal percentages and live 1-second local reset countdowns.
-- **Click-to-Expand Dashboard**: Left-click the orb to open the full multi-model panel showing all model groups, per-bucket progress bars, manual refresh, configurable auto-refresh (`Off` / `2m` / `5m` / `10m`, default `5m`), and one-click switching of which model group is pinned to the orb.
-- **Official Data Source Only**: Calls `agy usage --json` directly with zero undocumented internal RPC probing or credential scraping.
+- **4× Anti-Aliased Dual-Ring Orb**: Outer ring = 5-hour remaining quota (green `≥50%`, amber `20–49%`, red `<20%`); inner ring = weekly remaining quota.
+- **Hover Tooltip**: Shows exact 1-decimal remaining `%` and live 1-second local reset countdowns.
+- **Click-to-Expand Panel**: Left-click opens all model groups with progress bars, pinned-group switcher, manual refresh, and configurable auto-refresh (`Off / 2m / 5m / 10m`, default `5m`).
+- **Official Data Source Only**: Calls `agy usage --json` locally; zero undocumented API probing or external transmission.
 
 ## Prerequisites
 
-1. **Python 3.10+** with `tkinter` (bundled with standard Windows/macOS Python) and `Pillow`:
+1. **Python 3.10+** with `tkinter` and `Pillow`:
    ```bash
    pip install -r scripts/requirements.txt
    ```
 2. **Antigravity CLI (`agy` v1.5.22+)** installed and signed in (`agy usage --json` works in your terminal).
-3. **Desktop OS** (optimized for Windows High-DPI; works on macOS/Linux desktop sessions).
 
 ## Installation
 
-### From GitHub
 ```bash
-agy plugin install https://github.com/Akomnenin/FashionTrash/tree/main/plugins/model-quota-orb
+git clone https://github.com/Akomnenin/FashionTrash.git
+pip install -r ./FashionTrash/model_quota_agy/model-quota-orb/scripts/requirements.txt
+agy plugin install ./FashionTrash/model_quota_agy/model-quota-orb
 ```
 
-### Usage
-Once installed, either ask Antigravity directly:
-- *"Launch the floating Model Quota Orb widget on my desktop"*
-- *"Stop the running Model Quota Orb desktop widget"*
+Or download `model-quota-orb-v1.0.0.zip` from [GitHub Releases](https://github.com/Akomnenin/FashionTrash/releases), install `Pillow`, and extract into `~/.gemini/config/plugins/` (or run `python scripts/launch_widget.py` directly).
 
-Or run the launcher script directly:
+## Verify Before Installing
+
 ```bash
-python scripts/launch_widget.py
+agy plugin validate https://github.com/Akomnenin/FashionTrash/tree/main/model_quota_agy/model-quota-orb --strict
 ```
-
-## Privacy & Security
-
-- Runs 100% locally on your machine.
-- Stores only window coordinates, pinned model group name, and refresh interval in `~/.gemini/antigravity/plugin_data/model-quota-orb/widget_state.json`.
-- Never stores, logs, or transmits credentials or quota history outside your computer.
